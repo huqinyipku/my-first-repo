@@ -22,6 +22,7 @@ from torchvision import datasets, transforms
 tf = transforms.ToTensor()          # 把 0~255 的像素变成 0~1 的浮点数
 train_set = datasets.MNIST("./data", train=True,  download=True, transform=tf)  # 6 万张
 test_set  = datasets.MNIST("./data", train=False, download=True, transform=tf)  # 1 万张
+train_set = torch.utils.data.Subset(train_set, range(1000))   # 只留 1000 张图
 
 train_loader = DataLoader(train_set, batch_size=64,   shuffle=True)   # 每批 64 张，打乱
 test_loader  = DataLoader(test_set,  batch_size=1000, shuffle=False)
