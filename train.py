@@ -27,7 +27,7 @@ train_tf = transforms.Compose([
 ])
 test_tf = transforms.ToTensor()
 
-train_set = datasets.MNIST("./data", train=True,  download=True, transform=train_tf)
+train_set = datasets.MNIST("./data", train=True,  download=True, transform=test_tf)
 test_set  = datasets.MNIST("./data", train=False, download=True, transform=test_tf)
 train_set = torch.utils.data.Subset(train_set, range(1000))   # 只留 1000 张图
 
@@ -46,7 +46,7 @@ class mlp(nn.Module):
     def forward(self,x):
         x=x.flatten(1)
         h=self.relu(self.fc1(x))
-        h=self.relu(self.fc2(h))
+        h=h+self.fc2(h)
         h=self.relu(h)
         return self.fc3(h)
 
@@ -56,7 +56,7 @@ opt = torch.optim.Adam(model.parameters(), lr=1e-3)   # 优化器：帮你更新
 loss_fn = nn.CrossEntropyLoss()                       # 分类任务的标准损失
 
 # ---------- 3. 训练 ----------
-EPOCHS = 20
+EPOCHS = 40
 for epoch in range(EPOCHS):
     model.train()                                     # 切换到训练模式
     for x, y in train_loader:
