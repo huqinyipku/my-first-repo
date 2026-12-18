@@ -44,22 +44,21 @@ val_loader=DataLoader(val_set,batch_size=1000,shuffle=False)
 test_loader=DataLoader(test_set,batch_size=1000,shuffle=False)
 
 # ---------- 模型（昨天你写的，直接用，不用改）----------
-class MLP(nn.Module):
+class mlp(nn.Module):
     def __init__(self):
         super().__init__()
-        self.fc1 = nn.Linear(784, 256)
-        self.fc2 = nn.Linear(256, 128)
-        self.fc3 = nn.Linear(128, 10)
-        self.relu = nn.ReLU()
-
-    def forward(self, x):
-        x = x.flatten(1)
-        x = self.relu(self.fc1(x))
-        x = self.relu(self.fc2(x))
+        self.fc1=nn.Linear(784,256)
+        self.fc2=nn.Linear(256,128)
+        self.fc3=nn.Linear(128,10)
+        self.relu=nn.ReLU()
+    def forward(self,x):
+        x=x.flatten(1)
+        x=self.relu(self.fc1(x))
+        x=self.relu(self.fc2(x))
         return self.fc3(x)
 
 
-model = MLP()
+model = mlp()
 opt = torch.optim.Adam(model.parameters(), lr=1e-3)
 loss_fn = nn.CrossEntropyLoss()
 
